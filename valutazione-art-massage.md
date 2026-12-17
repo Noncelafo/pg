@@ -160,6 +160,10 @@ Il dettaglio tecnico è nel §6: serve anche se non scegli questa strada, perch�
 - **I rinnovi da 450 € sono il punto debole dell'opzione 1.** Rendono poco e il preventivo esclude la manutenzione continuativa, ma un sito WordPress senza aggiornamenti diventa un rischio, e la responsabilità ricade di fatto su di te. Suggerisco di scrivere che i 450 € comprendono **aggiornamenti di sicurezza mensili e backup** [Suggerito], oppure di proporre un piano manutenzione separato da 15–30 €/mese.
 - L'opzione 3 non è sostenibile a questo prezzo (§5).
 
+**Licenza Elementor Pro (aggiunta del 17/12).** Sara la fa pagare ai clienti circa 90–100 €/anno. Nel preventivo attuale non compare. Due strade:
+- **Riga separata** (consigliata): "Licenza Elementor Pro, 95 €/anno". Il totale iniziale diventa circa 1.745 € e il rinnovo circa 545 €/anno; il margine aumenta della differenza fra prezzo al cliente e costo reale per sito.
+- **Dentro i 450 €**: il margine dei rinnovi scende del costo reale per sito. Con una licenza multi-sito il costo è basso; con una licenza singola potrebbe annullare quasi tutto il margine.
+
 ### 4.3 Blog facoltativo (editoriale separato dal tecnico)
 
 | Voce | WordPress | Sito in codice |
