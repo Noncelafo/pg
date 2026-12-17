@@ -64,7 +64,7 @@ Perché:
 
 Dalla documentazione e dalle pagine di confronto pubblicate sul sito del produttore:
 - **Prezzo**: le pagine più recenti (dicembre 2026, prezzi indicati come controllati il 13/10/2026) riportano **Standard a 99 $/anno per 1 sito** oppure 299 $ lifetime. Pagine più vecchie riportano 79–89 $. La valuta è USD e l'IVA è probabilmente esclusa. **[Da verificare sulla pagina prezzi prima di riconfermare il pacchetto da 450 €]**
-- **Google Calendar**: secondo le stesse pagine è incluso da Standard in su; Starter non lo comprende. Una fonte più vecchia lo colloca invece in Pro: per questo la prova tecnica va fatta con la licenza reale.
+- **Google Calendar**: la documentazione ufficiale lo dà incluso in **Standard, Pro ed Elite**; non è in Starter né nella versione gratuita ([Google Calendar & Google Meet](https://wpamelia.com/documentation/google-calendar-google-meet/), [Integrations introduction](https://wpamelia.com/documentation/integrations-introduction/)). Alcune pagine di confronto più vecchie dicevano che la sincronizzazione bidirezionale completa era solo nel Pro, ma la pagina più recente e la documentazione la collocano nello Standard.
 - **Limiti noti**:
   - Gli appuntamenti creati da Amelia e poi spostati su Google **non** aggiornano Amelia (comportamento atteso, [Da verificare]). Regola per Giuliano: gli appuntamenti si gestiscono in Amelia, i blocchi personali su Google.
   - Amelia legge un numero massimo di eventi Google: la documentazione consiglia almeno 1000 con eventi ricorrenti.
@@ -391,6 +391,6 @@ Amelia espone hook WordPress documentati: [panoramica](https://wpamelia.com/docu
 
 1. Il caso 2 con le due impostazioni del buffer.
 2. Il segnaposto dell'indirizzo della sede nelle email.
-3. Che il piano **Standard** includa la sincronizzazione con Google: le fonti non sono concordi. Se fosse solo nel piano Pro, il costo esterno sale di circa 100 $/anno.
+3. ~~Che il piano Standard includa Google Calendar~~: **confermato** dalla documentazione ufficiale (Standard, Pro ed Elite; non Starter né la versione gratuita). Resta solo da controllare nella prova che il blocco degli impegni Google funzioni come previsto.
 4. Il caso 3 con due browser.
 5. Il comportamento quando un evento creato da Amelia viene spostato su Google.
