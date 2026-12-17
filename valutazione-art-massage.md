@@ -38,7 +38,7 @@ Perché:
 | Requisito | 1 · WordPress + Amelia Standard | 2 · Sito in codice + SimplyBook.me | 3 · Su misura |
 | --- | --- | --- | --- |
 | Un professionista, agenda unica fra tutte le sedi | Sì: 1 dipendente, quindi una prenotazione lo occupa ovunque | Sì: 1 fornitore con plugin *Locations* | Sì, per costruzione |
-| Disponibilità diverse per sede | Sì: ogni fascia oraria può avere la sua sede, sia nei giorni speciali (documentato) sia nell'orario settimanale [Da verificare in prova] | Plugin *Locations*; orari per sede [Da verificare] | Sì |
+| Disponibilità diverse per sede | Sì: ogni fascia oraria ha la sua sede, sia nell'orario settimanale sia nei giorni speciali (documentato, vedi §11) | Plugin *Locations*; orari per sede [Da verificare] | Sì |
 | Pausa di 15' dopo ogni seduta | Sì: buffer "dopo" impostato per servizio | Sì: buffer per servizio (documentato) | Sì |
 | Gli impegni su Google bloccano il sito | Sì: gli eventi "occupato" bloccano gli slot, quelli "libero" no (documentato) | Sì: sync bidirezionale, ritardo fino a ~10 minuti (documentato) | Sì: query free/busy in tempo reale |
 | Le prenotazioni compaiono su Google | Sì | Sì | Sì |
@@ -328,3 +328,69 @@ Verifica eseguita il **17 dicembre 2026**.
 | SimplyBook.me: sync Google bidirezionale, eventi "occupati" bloccano, ritardo fino a 10 minuti; buffer per servizio | [Calendar Sync custom feature](https://help.simplybook.me/index.php/Calendar_Sync_custom_feature), [Booking system features](https://simplybook.me/en/booking-system-features), [FAQ](https://simplybook.me/en/faq) | Documentazione ufficiale (circa 11 mesi fa) |
 | SimplyBook.me: orari per sede, app mobile per l'amministratore, hosting dei dati, export | — | **Non verificato** |
 | Prezzi di hosting, dominio, provider email, database gestiti; cambio USD/EUR | — | **Stime mie [Ipotesi]**, non verificate |
+
+---
+
+## 11. Amelia nel dettaglio: requisito per requisito, e dove servono snippet
+
+Aggiunta del 17/12/2026. Chiarimento: la raccomandazione resta **Amelia**. SimplyBook.me è solo il piano B, se la prova tecnica fallisce.
+
+Legenda: **Nativo** = si fa con le impostazioni. **Config** = si ottiene con una scelta di configurazione. **Snippet** = serve un po' di codice (plugin Code Snippets o mu-plugin). **Test** = da confermare nella prova della settimana 0.
+
+### 11.1 Copertura dei requisiti
+
+| Requisito | Amelia | Come | Fonte |
+| --- | --- | --- | --- |
+| 1 professionista, agenda unica fra le sedi | **Nativo** | 1 dipendente ("Giuliano"); ogni prenotazione lo occupa in tutte le sedi | [Work hours](https://wpamelia.com/documentation/work-hours/) |
+| Orari diversi per sede, anche nello stesso giorno | **Nativo** | Ogni giorno ha più fasce; ogni fascia ha orario, servizi e **sede**, ad esempio sede A al mattino e B al pomeriggio | [Work hours](https://wpamelia.com/documentation/work-hours/), [Multiple locations](https://wpamelia.com/documentation/multiple-locations/) |
+| Più sedi nella stessa fascia | **Nativo** | Una fascia può avere più sedi: se ne prenoti una, le altre si bloccano per quello slot | [Work hours](https://wpamelia.com/documentation/work-hours/) |
+| Eccezioni, ferie, festività | **Nativo** | Giorni speciali (con fasce e sedi proprie) e giorni liberi, anche ricorrenti ogni anno | [Special days](https://wpamelia.com/documentation/special-days/) |
+| Aggiungere sedi | **Nativo** | Menu Sedi, poi associare la sede alle fasce | [Multiple locations](https://wpamelia.com/documentation/multiple-locations/) |
+| Pausa di 15' dopo la seduta | **Nativo** | Buffer "dopo" impostato su ciascun servizio | [Appointment settings](https://wpamelia.com/documentation/appointment-settings/) |
+| Caso 2 (60' prima di un impegno Google) | **Config + Test** | L'opzione *Include service buffer time in time slots* decide se il buffer è una griglia fissa o si applica dopo la prenotazione. Vanno provate entrambe le impostazioni | [Google Calendar settings](https://wpamelia.com/documentation/google-calendar-settings/) |
+| Gli impegni Google bloccano il sito | **Nativo** | *Remove Google Calendar busy slots*: gli eventi "occupato" bloccano, quelli "libero" no. Impostare almeno 1000 eventi letti | [Google Calendar settings](https://wpamelia.com/documentation/google-calendar-settings/) |
+| Le prenotazioni vanno su Google, pausa inclusa | **Nativo** | *Include buffer time in calendar events* | [Google Calendar settings](https://wpamelia.com/documentation/google-calendar-settings/) |
+| Sito ed email in francese | **Config** | Etichette del modulo modificabili in *Customize*. I modelli email nascono in inglese: vanno **riscritti in francese** (circa 1–2 h, testi da far approvare a Giuliano). Con un sito solo francese non serve un plugin multilingue | [Multilingual support](https://wpamelia.com/documentation/multilingual-support/), [Customize](https://wpamelia.com/documentation/customize/) |
+| Sede indicata nelle email | **Nativo + Test** | Ci sono segnaposto per i dati della sede; il segnaposto per l'indirizzo è da verificare. In alternativa, indirizzo e indicazioni nella descrizione della sede con `%location_description%` | [Notification placeholders](https://wpamelia.com/documentation/notification-placeholders/) |
+| Promemoria | **Nativo** | Notifiche programmate ("next day reminder" e simili). Consiglio un cron di sistema al posto di WP-cron [Suggerito] | [Customer notifications](https://wpamelia.com/documentation/customer-notifications/) |
+| Anticipo minimo di prenotazione | **Nativo** | Globale, oppure diverso per servizio | [General settings](https://wpamelia.com/documentation/general-settings/) |
+| Cancellazione e spostamento dal cliente, con preavviso minimo | **Nativo** | Pannello cliente + link di cancellazione nelle email; preavvisi separati per annullare e per spostare | [Customer panel](https://wpamelia.com/documentation/customer-panel/) |
+| Pannello per Giuliano | **Nativo** | Back-end Amelia (calendario, appuntamenti) oppure Employee Panel sul sito, usabile dal telefono. Lui può gestire da solo giorni speciali e ferie se gli dai il permesso | [Employee panel](https://wpamelia.com/documentation/employee-panel/) |
+| Grafica | **Config** | *Customize*: colori, pulsanti e font globali, più opzioni, etichette e colori per ogni passaggio del modulo. Integrazione Elementor. Per i dettagli fini, CSS personalizzato | [Customize](https://wpamelia.com/documentation/customize/), [Step-by-step customization](https://wpamelia.com/documentation/step-by-step-customization/), [Elementor integration](https://wpamelia.com/documentation/elementor-integration/) |
+| Più professionisti in futuro | **Nativo** | Basta aggiungere dipendenti. È il punto forte di Amelia rispetto a Cal.com | — |
+| Prima seduta solo per clienti nuovi | **Snippet** se serve la verifica | Vedi 11.2 | [WP hooks bookings](https://wpamelia.com/documentation/wp-hooks-bookings/) |
+| Tempo di trasferimento solo al cambio di sede | **Config** (non con snippet) | Vedi 11.2 | — |
+| Due conferme simultanee (caso 3) | **Test** | Amelia ricontrolla la disponibilità al salvataggio. Va provato con due browser | — |
+| Google o email non rispondono (caso 4) | **Config + snippet facoltativo** | Vedi 11.2 | — |
+
+### 11.2 Dove ha senso uno snippet, e dove no
+
+Amelia espone hook WordPress documentati: [panoramica](https://wpamelia.com/documentation/wordpress-hooks-overview/), [prenotazioni](https://wpamelia.com/documentation/wp-hooks-bookings/), [appuntamenti](https://wpamelia.com/documentation/wp-hooks-appointments/). Il più utile è il filtro `amelia_before_booking_added_filter`, che consente di modificare o **bloccare** una prenotazione lanciando un'eccezione: il messaggio compare al cliente al posto della conferma.
+
+| Esigenza | Snippet? | Proposta | Ore |
+| --- | --- | --- | ---: |
+| **Prima seduta solo per nuovi clienti** | **Sì**, se Giuliano vuole la verifica | Nel filtro sopra: se il servizio è *Première séance* e l'email ha già appuntamenti passati, blocca con *"Vous êtes déjà venu·e : merci de choisir une Séance de suivi."* Senza verifica basta una nota nel modulo (config) | 2–4 |
+| **Tempo di trasferimento solo al cambio sede** | **No** | Non ho trovato un hook documentato per filtrare gli slot mostrati. Uno snippet potrebbe solo rifiutare la prenotazione dopo che il cliente ha scelto l'orario, che è una pessima esperienza. Meglio la configurazione: fasce per sede separate da uno stacco (es. A 9–13, B 14–19) | 0 |
+| **Avviso se un appuntamento non è arrivato su Google** | Facoltativo | Job giornaliero che elenca gli appuntamenti futuri senza evento Google collegato e manda un'email a Giuliano e a te. Va letto il campo dell'ID evento nel database di Amelia [Da verificare] | 2–3 |
+| **Email non consegnate** | No | Plugin SMTP con log e reinvio + provider transazionale (config) | 0 |
+| **Grafica oltre Customize** | CSS | Poche regole CSS nel tema o in Elementor | 1–2 |
+| **Concorrenza (caso 3)** | Solo se il test fallisce | Prima si prova, poi si decide | — |
+
+**Rischio degli snippet**: gli hook possono cambiare con gli aggiornamenti di Amelia.
+- Tienine pochi, documentati, in un unico plugin "Art Massage – personalizzazioni" sotto il tuo controllo.
+- Dopo ogni aggiornamento di Amelia, prova la prenotazione in staging.
+- Sono anche un motivo in più per includere gli aggiornamenti nel canone da 450 €.
+
+### 11.3 Effetto sulla stima
+
+- **Senza snippet**: invariata (29–50 h).
+- **Con verifica della prima seduta + avviso Google**: +4–7 h, cioè 33–57 h. Il compenso implicito sulla sola realizzazione passa da circa 24–41 a circa 21–36 €/h.
+- **Se Giuliano vuole la verifica della prima seduta**, quotala come extra (es. 150–250 €), perché nel preventivo le "funzionalità extra" sono escluse.
+
+### 11.4 Cosa manca ancora da verificare (nella prova della settimana 0)
+
+1. Il caso 2 con le due impostazioni del buffer.
+2. Il segnaposto dell'indirizzo della sede nelle email.
+3. Che il piano **Standard** includa la sincronizzazione con Google: le fonti non sono concordi. Se fosse solo nel piano Pro, il costo esterno sale di circa 100 $/anno.
+4. Il caso 3 con due browser.
+5. Il comportamento quando un evento creato da Amelia viene spostato su Google.
